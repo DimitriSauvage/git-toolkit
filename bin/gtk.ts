@@ -38,7 +38,8 @@ function concurrencyOption(
 
 const program = new Command();
 program
-  .name("gtk")
+  // Users invoke these as git subcommands; the help output must say so.
+  .name("git")
   .description("Workspace-wide git helpers as git subcommands.")
   .version(pkg.version)
   .showHelpAfterError();
@@ -63,7 +64,7 @@ program
 Output contract:
   Prints matching repository names to stdout, one per line — machine-readable,
   intended to be piped into other commands:
-    $ gtk branch-search feature/foo | gtk switch-all feature/foo
+    $ git branch-search feature/foo | git switch-all feature/foo
   Progress and warnings go to stderr so the pipe stays clean.`,
     );
   concurrencyOption(
@@ -102,9 +103,9 @@ Environment:
   GIT_TOOLKIT_CONCURRENCY  Default concurrency for every command.
 
 Examples:
-  $ gtk clone-all --dry-run
-  $ gtk clone-all --org beetween --https
-  $ gtk clone-all --user DimitriSauvage --all --include-archived`,
+  $ git clone-all --dry-run
+  $ git clone-all --org beetween --https
+  $ git clone-all --user DimitriSauvage --all --include-archived`,
     );
   concurrencyOption(cmd, 4, "How many repositories to clone in parallel.");
   cmd

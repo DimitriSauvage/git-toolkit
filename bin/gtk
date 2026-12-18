@@ -1,0 +1,13 @@
+#!/bin/sh
+cd "$(dirname "$0")/.." || exit 1
+if [ ! -d node_modules ]; then npm ci --silent || true; fi
+HASH="$(git rev-parse HEAD 2>/dev/null)"
+if [ -n "$HASH" ]; then
+  # dist/ is gitignored: build on first use, and rebuild when dist was
+  # built from an older commit (its .stamp-<hash> marker is missing).
+  if [ ! -f dist/cli.mjs ] || [ ! -f "dist/.stamp-$HASH" ]; then
+    npm run build --silent >/dev/null 2>&1 && printf '%s\n' "$HASH" > "dist/.stamp-$HASH"
+  fi
+fi
+if [ -f dist/cli.mjs ]; then exec node dist/cli.mjs "$@"; fi
+exec npx tsx bin/gtk.ts "$@"

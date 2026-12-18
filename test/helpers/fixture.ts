@@ -8,7 +8,9 @@ export async function git(
   opts: { cwd?: string; allowFail?: boolean } = {},
 ): Promise<{ stdout: string; stderr: string }> {
   try {
-    const result = await execa("git", [...args], { cwd: opts.cwd });
+    const result = await execa("git", ["-c", "core.fsmonitor=false", ...args], {
+      cwd: opts.cwd,
+    });
     return { stdout: result.stdout, stderr: result.stderr };
   } catch (error) {
     if (opts.allowFail) {

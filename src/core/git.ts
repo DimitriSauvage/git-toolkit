@@ -29,7 +29,7 @@ export async function runGit(
   opts: RunGitOptions,
 ): Promise<{ stdout: string; stderr: string }> {
   try {
-    const result = await execa("git", [...args], {
+    const result = await execa("git", ["-c", "core.fsmonitor=false", ...args], {
       cwd: opts.cwd,
       timeout: opts.timeout ?? DEFAULT_GIT_TIMEOUT_MS,
     });

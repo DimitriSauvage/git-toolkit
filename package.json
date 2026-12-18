@@ -1,0 +1,30 @@
+{
+  "name": "git-toolkit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Workspace-wide git helpers as git subcommands",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "esbuild bin/gtk.ts --bundle --platform=node --format=esm --outfile=dist/cli.mjs --target=node20 --sourcemap --banner:js='import { createRequire } from \"node:module\"; const require = createRequire(import.meta.url);'",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "chalk": "^5",
+    "cli-table3": "^0.6",
+    "cli-truncate": "^4",
+    "commander": "^13",
+    "execa": "^9",
+    "listr2": "^8",
+    "log-symbols": "^7",
+    "p-limit": "^6"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "esbuild": "^0.25",
+    "tsx": "^4",
+    "typescript": "^5",
+    "vitest": "^3"
+  }
+}

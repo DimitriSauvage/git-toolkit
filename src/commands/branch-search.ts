@@ -13,7 +13,7 @@ export interface BranchSearchOptions {
 /**
  * Search every repo's local + remote branches for <query>.
  * Returns the names of matching repositories, sorted, one per line —
- * machine-readable (stdout of `gtk branch-search` stays clean: progress
+ * machine-readable (stdout of `git branch-search` stays clean: progress
  * rendering is redirected to stderr by createRepoProgress({ stderr: true })).
  */
 export async function findBranchMatches(
